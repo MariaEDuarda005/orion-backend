@@ -17,3 +17,8 @@ COPY --from=build /app/target/orion-0.0.1-SNAPSHOT.jar app.jar
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
+
+# Comandos
+# docker build -t orion .
+# docker images
+# docker run -p 8080:8080 --name orion-container orio
