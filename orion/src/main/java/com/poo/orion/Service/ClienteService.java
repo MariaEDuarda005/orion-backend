@@ -1,0 +1,56 @@
+package com.poo.orion.Service;
+
+import com.poo.orion.DTO.ClienteDTO;
+import com.poo.orion.Model.Cliente;
+import com.poo.orion.Repository.ClienteRepository;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class ClienteService {
+
+    private final ClienteRepository repository;
+
+    public ClienteService(ClienteRepository repository) {
+        this.repository = repository;
+    }
+
+    public List<ClienteDTO> getAllClientes() {
+        return repository.findAll()
+                .stream()
+                .map(ClienteDTO::from)
+                .collect(Collectors.toList());
+    }
+
+    public Cliente getClienteById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+    }
+
+    @Transactional
+    public Cliente createCliente(ClienteDTO dto) {
+        if(repository.findByCpf(dto.cpf()).isPresent())
+            throw new RuntimeException("CPF já cadastrado");
+
+        Cliente cliente = new Cliente();
+        cliente.setNomeCliente(dto.nomeCliente());
+        cliente.setTelefoneCliente(dto.telefoneCliente());
+        cliente.setCpf(dto.cpf());
+
+        return repository.save(cliente);
+    }
+
+    public ClienteDTO updateCliente(Long id, ClienteDTO dto) {
+        Cliente cliente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+
+        cliente.setNomeCliente(dto.nomeCliente());
+        cliente.setTelefoneCliente(dto.telefoneCliente());
+        cliente.setCpf(dto.cpf());
+
+        return ClienteDTO.from(repository.save(cliente));
+    }
+}
