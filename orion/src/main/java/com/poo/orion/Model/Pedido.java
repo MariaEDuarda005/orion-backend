@@ -22,13 +22,13 @@ public class Pedido {
     @Temporal(TemporalType.DATE)
     private Date dataPedido;
 
-    @Column(name = "id_cliente")
-    private Long idCliente;
+    @ManyToOne
+    @JoinColumn(name = "id_cliente")
+    private Cliente cliente;
 
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PedidoItem> itens;
 
-    // Um pedido pode ter vários cupons
     @Column(name = "id_cupom")
     private Long idCupom;
 }

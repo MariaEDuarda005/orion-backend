@@ -1,5 +1,6 @@
 package com.poo.orion.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -24,6 +25,10 @@ public class Cliente {
     private String telefoneCliente;
 
     private String cpf;
+
+    @OneToMany(mappedBy = "cliente")
+    @JsonIgnore
+    private List<Pedido> pedidos;
 
     public Cliente(Long idCliente) {
         this.idCliente = idCliente;

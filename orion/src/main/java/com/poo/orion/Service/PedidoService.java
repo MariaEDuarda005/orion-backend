@@ -20,12 +20,14 @@ public class PedidoService {
     private final ClienteService clienteService;
     private final CupomRepository cupomRepository;
     private final PedidoItemService pedidoItemService;
+    private final ProdutoRepository produtoRepository;
 
-    public PedidoService(PedidoRepository pedidoRepository, ClienteService clienteService, CupomRepository cupomRepository, PedidoItemService pedidoItemService) {
+    public PedidoService(PedidoRepository pedidoRepository, ClienteService clienteService, CupomRepository cupomRepository, PedidoItemService pedidoItemService, ProdutoRepository produtoRepository) {
         this.pedidoRepository = pedidoRepository;
         this.clienteService = clienteService;
         this.cupomRepository = cupomRepository;
         this.pedidoItemService = pedidoItemService;
+        this.produtoRepository = produtoRepository;
     }
 
     public List<PedidoDTO> getAllPedidos() {
@@ -47,7 +49,7 @@ public class PedidoService {
         pedido.setDataPedido(new Date());
 
         Cliente cliente = this.clienteService.createCliente(new ClienteDTO(dto.nome(), dto.telefone(), dto.cpf()));
-        pedido.setIdCliente(cliente.getIdCliente());
+        pedido.setCliente(cliente);
 
         Pedido pedidoSalvo = pedidoRepository.save(pedido);
 

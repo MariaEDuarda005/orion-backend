@@ -1,5 +1,6 @@
 package com.poo.orion.DTO;
 
+import com.poo.orion.Model.Cliente;
 import com.poo.orion.Model.Pedido;
 
 import java.math.BigDecimal;
@@ -7,7 +8,7 @@ import java.util.List;
 
 public record PedidoDTO(
         Long idPedido,
-        Long clienteId,
+        Cliente clienteId,
         Long cupomId,
         BigDecimal total,
         List<PedidoItemGetDTO> itens
@@ -22,7 +23,7 @@ public record PedidoDTO(
 
         return new PedidoDTO(
                 p.getIdPedido(),
-                p.getIdCliente(),
+                p.getCliente(),
                 p.getIdCupom(),
                 total,
                 p.getItens().stream()

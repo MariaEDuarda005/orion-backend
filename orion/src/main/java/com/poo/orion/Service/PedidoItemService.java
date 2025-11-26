@@ -48,6 +48,13 @@ public class PedidoItemService {
                 .map(PedidoItemDTO::quantidade)
                 .orElseThrow();
 
+            if (produto.getEstoque() < quantidade) {
+                throw new RuntimeException("Estoque insuficiente para o produto: " + produto.getNome());
+            }
+
+            produto.setEstoque(produto.getEstoque() - quantidade);
+            produtoRepository.save(produto);
+
             PedidoItem item = new PedidoItem();
             item.setPedido(pedido);
             item.setProduto(produto);

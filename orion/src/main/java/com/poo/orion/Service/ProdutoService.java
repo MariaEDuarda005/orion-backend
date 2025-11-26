@@ -25,6 +25,7 @@ public class ProdutoService {
     public List<ProdutoDTO> getAllProdutos(){
         return repository.findAll()
                 .stream()
+                .filter(produto -> produto.getEstoque() > 0)
                 .map(ProdutoDTO::from)
                 .collect(Collectors.toList());
     }
