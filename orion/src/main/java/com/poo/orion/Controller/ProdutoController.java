@@ -32,6 +32,11 @@ public class ProdutoController {
         return ResponseEntity.ok(service.getAllProdutos());
     }
 
+    @GetMapping("/all-produtos")
+    public ResponseEntity<List<ProdutoDTO>> getAllProdutosGreaterThan0(){
+        return ResponseEntity.ok(service.getAllProdutosGreaterThan0());
+    }
+
     @PostMapping("/criar")
     @Transactional
     public ResponseEntity<ProdutoDTO> createProduto(@RequestBody @Valid ProdutoDTO produtoDTO){

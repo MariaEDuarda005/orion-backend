@@ -30,6 +30,13 @@ public class ProdutoService {
                 .collect(Collectors.toList());
     }
 
+    public List<ProdutoDTO> getAllProdutosGreaterThan0(){
+        return repository.findAll()
+                .stream()
+                .map(ProdutoDTO::from)
+                .collect(Collectors.toList());
+    }
+
     public ProdutoDTO createProduto(ProdutoDTO produtodto){
         Produto produto = produtodto.toEntity();
         Produto create = repository.save(produto);
